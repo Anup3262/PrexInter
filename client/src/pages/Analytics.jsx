@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Sidebar from "../components/layout/Sidebar";
@@ -48,6 +49,7 @@ function Analytics() {
       <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
           {error || "Analytics data not found"}
+          <Link className="block underline" to="/dashboard">Back to dashboard</Link>
         </div>
       </main>
     );

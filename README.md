@@ -4,6 +4,12 @@ Practise a technical interview for a specific role or generate questions from a 
 
 [Open PrexInter](https://prex-inter.vercel.app) · [Interview controller](server/controllers/interviewController.js) · [Scoring tests](server/test/evaluation.test.js)
 
+![PrexInter dashboard with sample data](docs/dashboard.png)
+
+[Watch the interface walkthrough](docs/walkthrough.mp4) · [Sign in](docs/login.png) · [Analytics](docs/analytics.png) · [Interview setup](docs/create.png)
+
+Captured from the local interface using fictional data. The silent video shows navigation and form entry with simulated responses.
+
 ## Try an interview
 
 1. Register and choose a role, difficulty and interview type. For a quick walkthrough, start with a junior backend role.

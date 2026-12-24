@@ -13,7 +13,7 @@ import toast from "react-hot-toast";
 
 import { useAuth } from "../../context/AuthContext";
 import api from "../../services/api";
-import SocialButton from "./SocialButton";
+
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -128,11 +128,11 @@ function LoginForm() {
             id="email"
             name="email"
             type="email"
-            autoComplete="email"
+            required autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="you@example.com"
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:bg-white/[0.06] focus:ring-4 focus:ring-violet-500/10"
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:bg-white/[0.06] focus:ring-4 focus:ring-violet-500/10"
           />
         </div>
 
@@ -144,12 +144,7 @@ function LoginForm() {
             Password
           </label>
 
-          <button
-            type="button"
-            className="text-sm font-semibold text-violet-400 transition hover:text-violet-300"
-          >
-            Forgot password?
-          </button>
+
         </div>
 
         <div className="relative mt-2">
@@ -162,11 +157,11 @@ function LoginForm() {
             id="password"
             name="password"
             type={showPassword ? "text" : "password"}
-            autoComplete="current-password"
+            required autoComplete="current-password"
             value={formData.password}
             onChange={handleChange}
             placeholder="Enter your password"
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-12 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:bg-white/[0.06] focus:ring-4 focus:ring-violet-500/10"
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-12 text-white outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:bg-white/[0.06] focus:ring-4 focus:ring-violet-500/10"
           />
 
           <button
@@ -210,48 +205,6 @@ function LoginForm() {
         </motion.button>
       </form>
 
-      <div className="my-5 flex items-center gap-4">
-        <div className="h-px flex-1 bg-white/10" />
-
-        <span className="text-sm text-slate-500">
-          or continue with
-        </span>
-
-        <div className="h-px flex-1 bg-white/10" />
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <SocialButton
-          label="Google"
-          icon={
-            <span className="text-lg font-black text-blue-400">
-              G
-            </span>
-          }
-          onClick={() =>
-            toast("Google login will be added later.")
-          }
-        />
-
-        <SocialButton
-          label="GitHub"
-          icon={
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 .5C5.65.5.5 5.65.5 12A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2.17c-3.18.69-3.85-1.53-3.85-1.53-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.52-2.54-.29-5.22-1.27-5.22-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.73.8 1.18 1.83 1.18 3.08 0 4.4-2.69 5.36-5.25 5.65.41.35.77 1.04.77 2.09v3.1c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-            </svg>
-          }
-          onClick={() =>
-            toast("GitHub login will be added later.")
-          }
-        />
-      </div>
-
       <p className="mt-6 text-center text-sm text-slate-400">
         Don&apos;t have an account?{" "}
         <Link
@@ -264,7 +217,7 @@ function LoginForm() {
 
       <div className="mt-6 flex items-center justify-center gap-2 border-t border-white/10 pt-5 text-xs text-slate-500">
         <ShieldCheck size={15} />
-        Your account and interview data are protected.
+        Sign in to continue a saved interview.
       </div>
     </motion.div>
   );
