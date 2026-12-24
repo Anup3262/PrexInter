@@ -131,7 +131,7 @@ function InterviewCard({ interview, onDelete }) {
         ) : (
           <button
             onClick={() =>
-              navigate(`/interview/${interview._id}`)
+              navigate(`/interviews/${interview._id}`)
             }
             className="flex-1 rounded-xl bg-indigo-600 py-3 font-semibold text-white hover:bg-indigo-700"
           >

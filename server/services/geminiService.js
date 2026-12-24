@@ -1,3 +1,4 @@
+const { parseEvaluation } = require("./parseEvaluation");
 const { GoogleGenAI } = require("@google/genai");
 
 const getAIClient = () => {
@@ -77,7 +78,6 @@ Format:
   try {
     questions = JSON.parse(cleanedText);
   } catch {
-    console.error("Gemini question response:", response.text);
     throw new Error("Gemini returned invalid question JSON");
   }
 
@@ -154,7 +154,7 @@ Return only valid JSON in this exact format:
 }
 
 Rules:
-- Return one result for every question.
+- Return one result for every question, preserving its zero-based questionIndex.
 - score must be an integer from 0 to 10.
 - overallScore must be an integer from 0 to 100.
 - Give 0 or 1 for empty, irrelevant, or nonsensical answers.
@@ -168,61 +168,7 @@ Rules:
 `,
   });
 
-  console.log("========== GEMINI RAW RESPONSE ==========");
-console.log(response.text);
-console.log("=========================================");
-
-  const cleanedText = cleanJsonResponse(response.text);
-
-  let evaluation;
-
-  try {
-    evaluation = JSON.parse(cleanedText);
-  } catch {
-    console.error("Gemini evaluation response:", response.text);
-    throw new Error("Gemini returned invalid evaluation JSON");
-  }
-
-  if (
-    !evaluation ||
-    !Array.isArray(evaluation.results) ||
-    evaluation.results.length !== questions.length
-  ) {
-    throw new Error("Gemini returned an incomplete evaluation");
-  }
-
-  evaluation.results = evaluation.results.map((result, index) => ({
-    questionIndex: index,
-    score: Math.max(
-      0,
-      Math.min(10, Math.round(Number(result.score) || 0))
-    ),
-    feedback:
-      typeof result.feedback === "string" && result.feedback.trim()
-        ? result.feedback.trim()
-        : "No feedback generated.",
-    idealAnswer:
-      typeof result.idealAnswer === "string" &&
-      result.idealAnswer.trim()
-        ? result.idealAnswer.trim()
-        : "No ideal answer generated.",
-  }));
-
-  evaluation.overallScore = Math.max(
-    0,
-    Math.min(
-      100,
-      Math.round(Number(evaluation.overallScore) || 0)
-    )
-  );
-
-  evaluation.summary =
-    typeof evaluation.summary === "string" &&
-    evaluation.summary.trim()
-      ? evaluation.summary.trim()
-      : "Interview evaluation completed.";
-
-  return evaluation;
+  return parseEvaluation(cleanJsonResponse(response.text), questions.length);
 };
 
 module.exports = {

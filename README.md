@@ -1,489 +1,78 @@
-PrexInter is an AI-powered interview preparation platform that helps users practise role-specific interviews, generate personalised questions from resumes, save answers, receive AI evaluation, and track performance through an analytics dashboard.
+# PrexInter
 
-Live Demo
+Practise a technical interview for a specific role or generate questions from a PDF résumé. Save answers as you go, review feedback for each question and track your scores over time.
 
-Frontend: https://prex-inter.vercel.app
+[Open PrexInter](https://prex-inter.vercel.app) · [Interview controller](server/controllers/interviewController.js) · [Scoring tests](server/test/evaluation.test.js)
 
-GitHub: https://github.com/Anup3262/PrexInter
+![PrexInter dashboard with sample data](docs/dashboard.png)
 
-Key Features
+[Watch the interface walkthrough](docs/walkthrough.mp4) · [Sign in](docs/login.png) · [Analytics](docs/analytics.png) · [Interview setup](docs/create.png)
 
-Secure user registration and login with JWT authentication
+Captured from the local interface using fictional data. The silent video shows navigation and form entry with simulated responses.
 
-Role-specific AI interview generation
+## Try an interview
 
-Resume-based interview generation from uploaded PDF files
+1. Register and choose a role, difficulty and interview type. For a quick walkthrough, start with a junior backend role.
+2. Generate questions and save an answer. Return through interview history to continue.
+3. Submit the interview and compare your responses with the suggested answers. Open analytics to see score trends and completion rates.
 
-Question-by-question answer saving
+For the résumé workflow, use a fictional PDF for demos. The app uses Gemini to generate questions and evaluate answers. Treat scores as practice feedback.
 
-AI-powered evaluation with:
+## How it works
 
-Individual question scores
+```mermaid
+flowchart LR
+    UI[React + Vite] -->|REST + JWT| API[Express]
+    API -->|Interviews and answers| DB[(MongoDB)]
+    API -->|PDF| Parser[Text extraction]
+    Parser -->|Resume context| AI[Gemini]
+    API -->|Questions and answers| AI
+    AI -->|Evaluation| Check[Validate by question index]
+    Check --> API
+```
 
-Overall score
+The [evaluation parser](server/services/parseEvaluation.js) matches each result to its original question even when the model changes the order. It rejects duplicate indices, missing feedback and scores outside the integer range 0–10 before the controller saves results. The percentage comes from the individual scores.
 
-Detailed feedback
+## Run locally
 
-Ideal answers
+Use Node.js 22+, MongoDB and a Gemini API key. Clone the project and run the following commands from the repository root.
 
-Interview summary
+```sh
+npm install --prefix server
+npm install --prefix client
+```
 
-Interview history with pending, in-progress, and completed states
+Create `server/.env` with your own values. Keep both environment files out of version control.
 
-Analytics dashboard with:
-
-Total interviews
-
-Completion rate
-
-Average score
-
-Best score
-
-Score trends
-
-Difficulty distribution
-
-Interview type distribution
-
-Weekly activity
-
-Responsive SaaS-style dashboard
-
-Protected frontend routes
-
-Production deployment using Vercel, Render, and MongoDB Atlas
-
-Tech Stack
-
-Frontend
-
-React
-
-Vite
-
-React Router
-
-Tailwind CSS
-
-Axios
-
-Framer Motion
-
-Lucide React
-
-Recharts
-
-React Hot Toast
-
-React Dropzone
-
-Backend
-
-Node.js
-
-Express.js
-
-MongoDB
-
-Mongoose
-
-JWT
-
-bcrypt
-
-Multer
-
-pdf-parse
-
-Google Gemini API
-
-Deployment
-
-Frontend: Vercel
-
-Backend: Render
-
-Database: MongoDB Atlas
-
-Architecture
-
-User
-  |
-  v
-React + Vite Frontend
-  |
-  | HTTPS / REST API
-  v
-Node.js + Express Backend
-  |
-  +---- JWT Authentication
-  |
-  +---- MongoDB Atlas
-  |
-  +---- Google Gemini API
-  |
-  +---- PDF Resume Parsing
-
-Project Structure
-
-PrexInter/
-├── client/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── analytics/
-│   │   │   ├── dashboard/
-│   │   │   ├── layout/
-│   │   │   └── common/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── .env.example
-│   └── package.json
-│
-└── server/
-    ├── config/
-    ├── controllers/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    ├── services/
-    ├── utils/
-    ├── .env.example
-    ├── server.js
-    └── package.json
-
-Core Workflow
-
-Standard Interview
-
-Create Interview
-      |
-      v
-Generate AI Questions
-      |
-      v
-Answer Questions
-      |
-      v
-Save Answers
-      |
-      v
-Submit Interview
-      |
-      v
-AI Evaluation
-      |
-      v
-Score + Feedback + Ideal Answers
-
-Resume-Based Interview
-
-Upload Resume PDF
-      |
-      v
-Extract Resume Text
-      |
-      v
-Analyse Skills, Projects, and Experience
-      |
-      v
-Generate Personalised Questions
-      |
-      v
-Start Interview
-
-Environment Variables
-
-Backend
-
-Create server/.env:
-
+```dotenv
 PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
-GEMINI_API_KEY=your_gemini_api_key
+MONGODB_URI=mongodb://127.0.0.1:27017/prexinter
+JWT_SECRET=replace_with_a_random_secret
+GEMINI_API_KEY=replace_with_your_key
 NODE_ENV=development
+```
 
-Frontend
+Set `VITE_API_URL=http://localhost:5000/api` in `client/.env`. Run `npm run dev --prefix server` and `npm run dev --prefix client` in separate terminals. Open the [client](http://localhost:5173) and check [API health](http://localhost:5000/api/health).
 
-Create client/.env:
+## API guide
 
-VITE_API_URL=http://localhost:5000/api
+| Action | Method and route |
+| --- | --- |
+| Register or sign in | `POST /api/auth/register`, `POST /api/auth/login` |
+| Create or list interviews | `POST /api/interviews`, `GET /api/interviews` |
+| Read, edit or delete | `GET`, `PUT`, `DELETE /api/interviews/:id` |
+| Generate questions | `POST /api/interviews/:id/generate-questions` |
+| Save an answer | `PUT /api/interviews/:id/answer` |
+| Evaluate | `POST /api/interviews/:id/evaluate` |
+| Start from a PDF | `POST /api/resume/interview` |
+| Review performance | `GET /api/analytics` |
 
-For production, set VITE_API_URL to the deployed Render backend URL:
+## Test scoring offline
 
-VITE_API_URL=https://your-render-service.onrender.com/api
+```sh
+node --test server/test/evaluation.test.js
+```
 
-Never commit .env files or production secrets.
+These tests use sample model responses and require no API key or database.
 
-Local Installation
-
-1. Clone the repository
-
-git clone https://github.com/Anup3262/PrexInter.git
-cd PrexInter
-
-2. Install backend dependencies
-
-cd server
-npm install
-
-3. Install frontend dependencies
-
-cd ../client
-npm install
-
-4. Configure environment variables
-
-Create:
-
-server/.env
-client/.env
-
-using the examples above.
-
-5. Run the backend
-
-cd server
-npm run dev
-
-Backend runs at:
-
-http://localhost:5000
-
-6. Run the frontend
-
-Open another terminal:
-
-cd client
-npm run dev
-
-Frontend runs at:
-
-http://localhost:5173
-
-API Endpoints
-
-Authentication
-
-Method
-
-Endpoint
-
-Description
-
-POST
-
-/api/auth/register
-
-Register a new user
-
-POST
-
-/api/auth/login
-
-Log in and receive a JWT
-
-Interviews
-
-Method
-
-Endpoint
-
-Description
-
-POST
-
-/api/interviews
-
-Create an interview
-
-GET
-
-/api/interviews
-
-Get the current user's interviews
-
-GET
-
-/api/interviews/:id
-
-Get one interview
-
-PUT
-
-/api/interviews/:id
-
-Update interview settings
-
-DELETE
-
-/api/interviews/:id
-
-Delete an interview
-
-POST
-
-/api/interviews/:id/generate-questions
-
-Generate AI questions
-
-PUT
-
-/api/interviews/:id/answer
-
-Save an answer
-
-POST
-
-/api/interviews/:id/evaluate
-
-Evaluate the interview
-
-Resume Interview
-
-Method
-
-Endpoint
-
-Description
-
-POST
-
-/api/resume/interview
-
-Upload a PDF and create a personalised interview
-
-Analytics
-
-Method
-
-Endpoint
-
-Description
-
-GET
-
-/api/analytics
-
-Get user performance analytics
-
-Health
-
-Method
-
-Endpoint
-
-Description
-
-GET
-
-/api/health
-
-Check backend status
-
-Security
-
-Passwords are hashed before storage.
-
-Protected endpoints require a valid JWT.
-
-Users can access only their own interviews.
-
-File uploads are restricted to PDF resumes.
-
-Resume file size is limited.
-
-Secrets are stored through environment variables.
-
-CORS is configured for local and deployed frontend origins.
-
-Screenshots
-
-Create a screenshots/ folder and add:
-
-screenshots/
-├── dashboard.png
-├── create-interview.png
-├── resume-interview.png
-├── interview.png
-├── result.png
-└── analytics.png
-
-Then add them here:
-
-![Dashboard](screenshots/dashboard.png)
-![Resume Interview](screenshots/resume-interview.png)
-![Interview Result](screenshots/result.png)
-![Analytics](screenshots/analytics.png)
-
-UI Polish Checklist
-
-Before sharing the project with recruiters, verify:
-
-Consistent card radius, spacing, typography, and shadows
-
-Sidebar visible and aligned on desktop
-
-Mobile navigation available below desktop breakpoint
-
-Loading skeletons instead of plain Loading...
-
-Toast notifications instead of browser alerts
-
-Empty states with clear calls to action
-
-Confirmation before deleting interviews
-
-Consistent button variants across pages
-
-Responsive charts and cards
-
-No console errors
-
-No broken routes
-
-Vercel rewrite configured for React Router
-
-All deployed API requests point to Render, not localhost
-
-Future Improvements
-
-Voice-based interview answers
-
-AI-generated follow-up questions
-
-Webcam interview mode
-
-Downloadable PDF reports
-
-Dark mode
-
-Topic-level strengths and weaknesses
-
-Interview streaks and achievements
-
-Email summaries
-
-Admin analytics
-
-Automated tests
-
-Docker support
-
-CI/CD workflow
-
-Author
-
-Anup Kumar
-
-GitHub: https://github.com/Anup3262
-
-License
-
-This project is intended for learning, portfolio, and demonstration purposes.
+Built by [Anup Kumar](https://github.com/Anup3262) for learning and demonstration.

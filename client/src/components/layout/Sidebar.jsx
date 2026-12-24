@@ -1,12 +1,9 @@
 import {
   BarChart3,
-  Bookmark,
-  BrainCircuit,
   FileText,
   LayoutDashboard,
   LogOut,
   MessageSquareText,
-  Settings,
   Sparkles,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -14,7 +11,7 @@ import { motion } from "framer-motion";
 
 import { useAuth } from "../../context/AuthContext";
 
-const navigationItems = [
+export const navigationItems = [
   {
     label: "Dashboard",
     path: "/dashboard",
@@ -34,21 +31,6 @@ const navigationItems = [
     label: "Analytics",
     path: "/analytics",
     icon: BarChart3,
-  },
-  {
-    label: "Practice",
-    path: "/practice",
-    icon: BrainCircuit,
-  },
-  {
-    label: "Bookmarks",
-    path: "/bookmarks",
-    icon: Bookmark,
-  },
-  {
-    label: "Settings",
-    path: "/settings",
-    icon: Settings,
   },
 ];
 
@@ -118,23 +100,6 @@ function Sidebar() {
           );
         })}
       </nav>
-
-      <div className="mx-4 mb-4 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 p-4">
-        <p className="text-sm font-bold">
-          Upgrade your practice
-        </p>
-
-        <p className="mt-2 text-xs leading-5 text-indigo-100">
-          Unlock advanced analytics and unlimited resume interviews.
-        </p>
-
-        <button
-          type="button"
-          className="mt-4 w-full rounded-xl bg-white px-3 py-2 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50"
-        >
-          View plans
-        </button>
-      </div>
 
       <div className="border-t border-white/10 p-4">
         <div className="rounded-2xl bg-white/5 p-3">
