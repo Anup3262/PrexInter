@@ -1,0 +1,25 @@
+name: Project checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test server/test/evaluation.test.js
+      - run: npm ci --prefix client
+      - run: npm run build --prefix client
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prexinter-client
+          path: client/dist
+          if-no-files-found: error
