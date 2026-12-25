@@ -8,6 +8,7 @@ const authRoutes = require("./routes/authRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
+const careerRoutes = require("./routes/careerRoutes");
 
 const app = express();
 
@@ -55,6 +56,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/interviews", interviewRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/career", careerRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({

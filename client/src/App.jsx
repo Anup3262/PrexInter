@@ -12,6 +12,7 @@ import Register from "./pages/Register";
 import Interview from "./pages/Interview";
 import Result from "./pages/Result";
 import ResumeInterview from "./pages/ResumeInterview";
+import CareerAssistant from "./pages/CareerAssistant";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
       <Route path="/register" element={<Register />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/career" element={<CareerAssistant />} />
         <Route
           path="/dashboard"
           element={<Dashboard />}

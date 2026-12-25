@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 
 const navigationItems = [
+  { label: "Career Assistant", path: "/career", icon: Sparkles },
   {
     label: "Dashboard",
     path: "/dashboard",
