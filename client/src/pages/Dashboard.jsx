@@ -18,7 +18,7 @@ import ActivityCard from "../components/dashboard/ActivityCard";
 import InterviewCard from "../components/dashboard/InterviewCard";
 import api from "../services/api";
 
-function Dashboard() {
+function Dashboard({ showAll = false }) {
   const navigate = useNavigate();
 
   const [interviews, setInterviews] = useState([]);
@@ -81,8 +81,8 @@ function Dashboard() {
   }, [interviews]);
 
   const recentInterviews = useMemo(
-    () => interviews.slice(0, 6),
-    [interviews]
+    () => showAll ? interviews : interviews.slice(0, 6),
+    [interviews, showAll]
   );
 
   const deleteInterview = async (interviewId) => {
@@ -125,9 +125,9 @@ function Dashboard() {
         <Navbar />
 
         <section className="mx-auto max-w-375 px-4 py-6 sm:px-6 lg:px-8">
-          <Hero stats={stats} />
+          {!showAll && <Hero stats={stats} />}
 
-          <section className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {showAll && <section className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               title="Total interviews"
               value={stats.total}
@@ -157,7 +157,7 @@ function Dashboard() {
               subtitle="Your strongest performance"
               icon={BrainCircuit}
             />
-          </section>
+          </section>}
 
           {error && (
             <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-red-700">
@@ -177,17 +177,17 @@ function Dashboard() {
             <DashboardSkeleton />
           ) : (
             <>
-              <section className="mt-8 grid gap-6 xl:grid-cols-[1.7fr_1fr]">
+              {!showAll && <section className="mt-8 grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <PerformanceChart interviews={interviews} />
 
                 <ActivityCard interviews={interviews} />
-              </section>
+              </section>}
 
               <section className="mt-10">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
   <div>
     <h2 className="text-2xl font-black tracking-tight text-slate-950">
-      Recent interviews
+      {showAll ? "All interviews" : "Recent interviews"}
     </h2>
 
     <p className="mt-1 text-sm text-slate-500">
@@ -196,7 +196,7 @@ function Dashboard() {
   </div>
 
   <div className="flex items-center gap-3">
-    {interviews.length > 0 && (
+    {!showAll && interviews.length > 6 && (
       <button
         type="button"
         onClick={() => navigate("/interviews")}

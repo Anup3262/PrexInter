@@ -59,7 +59,7 @@ function ResumeInterview() {
       );
 
       navigate(
-        `/interview/${response.data.interview._id}`
+        `/interviews/${response.data.interview._id}`
       );
     } catch (error) {
       console.error(error);

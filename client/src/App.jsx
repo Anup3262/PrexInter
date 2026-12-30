@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import {
   Navigate,
   Route,
@@ -6,13 +7,15 @@ import {
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateInterview from "./pages/CreateInterview";
+import CareerAssistant from "./pages/CareerAssistant";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Interview from "./pages/Interview";
 import Result from "./pages/Result";
 import ResumeInterview from "./pages/ResumeInterview";
-import CareerAssistant from "./pages/CareerAssistant";
+
+const Analytics = lazy(() => import("./pages/Analytics"));
 
 function App() {
   return (
@@ -27,6 +30,12 @@ function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/career" element={<CareerAssistant />} />
+        <Route path="/interviews" element={<Dashboard showAll />} />
+        <Route path="/analytics" element={
+          <Suspense fallback={<p role="status">Loading analytics…</p>}>
+            <Analytics />
+          </Suspense>
+        } />
         <Route
           path="/dashboard"
           element={<Dashboard />}

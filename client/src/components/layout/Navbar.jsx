@@ -1,11 +1,6 @@
-import {
-  Bell,
-  ChevronDown,
-  LogOut,
-  Search,
-} from "lucide-react";
-import { useNavigate } from "react-router-dom";
-
+import { LogOut } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { navigationItems } from "./Sidebar";
 import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
@@ -20,33 +15,8 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="hidden max-w-md flex-1 md:block">
-          <div className="relative">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-
-            <input
-              type="search"
-              placeholder="Search interviews..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-            />
-          </div>
-        </div>
-
+        <Link to="/dashboard" className="font-bold text-indigo-700">PrexInter</Link>
         <div className="ml-auto flex items-center gap-3">
-          <button
-            type="button"
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
-          >
-            <Bell size={18} />
-
-            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
-          </button>
-
-          <div className="hidden h-8 w-px bg-slate-200 sm:block" />
-
           <div className="hidden text-right sm:block">
             <p className="text-sm font-semibold text-slate-900">
               {user?.name || "User"}
@@ -64,20 +34,21 @@ function Navbar() {
           <button
             type="button"
             onClick={handleLogout}
-            className="hidden items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 md:flex"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             <LogOut size={16} />
             Logout
           </button>
 
-          <button
-            type="button"
-            className="text-slate-500 md:hidden"
-          >
-            <ChevronDown size={18} />
-          </button>
         </div>
       </div>
+      <nav aria-label="Main" className="flex overflow-x-auto border-t border-slate-100 px-2 lg:hidden">
+        {navigationItems.map(({ path, label }) => (
+          <Link key={path} to={path} className="whitespace-nowrap px-3 py-3 text-sm font-semibold text-indigo-700">
+            {label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }
