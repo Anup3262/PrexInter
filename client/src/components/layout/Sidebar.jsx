@@ -28,6 +28,11 @@ export const navigationItems = [
     icon: FileText,
   },
   {
+    label: "Career Assistant",
+    path: "/career",
+    icon: Sparkles,
+  },
+  {
     label: "Analytics",
     path: "/analytics",
     icon: BarChart3,

@@ -7,6 +7,7 @@ import {
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateInterview from "./pages/CreateInterview";
+import CareerAssistant from "./pages/CareerAssistant";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -28,6 +29,7 @@ function App() {
       <Route path="/register" element={<Register />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/career" element={<CareerAssistant />} />
         <Route path="/interviews" element={<Dashboard showAll />} />
         <Route path="/analytics" element={
           <Suspense fallback={<p role="status">Loading analytics…</p>}>
